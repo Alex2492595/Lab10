@@ -12,6 +12,7 @@ import javafx.scene.layout.Pane;
 
 public class MainViewController {
 
+    @FXML
     public void initialize(URL location, ResourceBundle resources) {
         ToggleGroup tg = new ToggleGroup();
         smallItem.setToggleGroup(tg);
@@ -77,6 +78,7 @@ public class MainViewController {
         newItem.setDisable(false);
         openItem.setDisable(false);
         closeItem.setDisable(true);
+        saveItem.setDisable(true);
     }
 
     @FXML
@@ -86,36 +88,43 @@ public class MainViewController {
 
     @FXML
     void handleFind(ActionEvent event) {
-        System.out.println("FIND has been pressed");
+        System.out.println("FIND has been pressed.");
     }
 
     @FXML
     void handleGrid(ActionEvent event) {
         if (gridItem.isSelected()) 
-            System.out.println("USE GRIDLINES selected");
+            System.out.println("USE GRIDLINES selected.");
         else
-            System.out.println("USE GRIDLINES unselected");
+            System.out.println("USE GRIDLINES unselected.");
     }
 
     @FXML
     void handleNew(ActionEvent event) {
-        System.out.println("NEW has been pressed");
+        System.out.println("NEW has been pressed.");
         newItem.setDisable(true);
         openItem.setDisable(true);
         closeItem.setDisable(false);
+        saveItem.setDisable(false);
     }
 
     @FXML
     void handleOpen(ActionEvent event) {
-        System.out.println("OPEN has been pressed");
+        System.out.println("OPEN has been pressed.");
         newItem.setDisable(true);
         openItem.setDisable(true);
         closeItem.setDisable(false);
+        saveItem.setDisable(false);
     }
 
     @FXML
     void handleReplace(ActionEvent event) {
-        System.out.println("REPLACE has been pressed");
+        System.out.println("REPLACE has been pressed.");
+    }
+    
+    @FXML
+    void handleSave(ActionEvent event) {
+        System.out.println("SAVE AS has been pressed.");
     }
 
     @FXML
@@ -139,4 +148,31 @@ public class MainViewController {
         largeItem.setSelected(false);
     }
 
+    public MenuItem getCloseItem() {
+        return closeItem;
+    }
+
+    public MenuItem getCopyItem() {
+        return copyItem;
+    }
+
+    public MenuItem getFindItem() {
+        return findItem;
+    }
+
+    public MenuItem getNewItem() {
+        return newItem;
+    }
+
+    public MenuItem getOpenItem() {
+        return openItem;
+    }
+
+    public MenuItem getReplaceItem() {
+        return replaceItem;
+    }
+
+    public MenuItem getSaveItem() {
+        return saveItem;
+    }
 }

@@ -8,22 +8,22 @@
 <?import javafx.scene.input.KeyCodeCombination?>
 <?import javafx.scene.layout.Pane?>
 
-<Pane fx:id="mainPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="MainViewController">
+<Pane fx:id="mainPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="MainViewController">
    <children>
       <MenuBar layoutY="2.0">
         <menus>
-          <Menu text="File">
+          <Menu text="_File">
             <items>
                   <MenuItem fx:id="newItem" mnemonicParsing="false" onAction="#handleNew" text="New" />
                   <MenuItem fx:id="openItem" mnemonicParsing="false" onAction="#handleOpen" text="Open" />
                   <MenuItem fx:id="closeItem" mnemonicParsing="false" onAction="#handleClose" text="Close" />
-                  <MenuItem fx:id="saveItem" mnemonicParsing="false" text="Save As" />
+                  <MenuItem fx:id="saveItem" mnemonicParsing="false" onAction="#handleSave" text="Save As" />
             </items>
                <accelerator>
                   <KeyCodeCombination alt="ANY" code="F" control="UP" meta="UP" shift="UP" shortcut="UP" />
                </accelerator>
           </Menu>
-          <Menu text="Edit">
+          <Menu text="_Edit">
                <items>
                   <CheckMenuItem fx:id="gridItem" mnemonicParsing="false" onAction="#handleGrid" text="Use GridLines" />
                   <MenuItem fx:id="copyItem" mnemonicParsing="false" onAction="#handleCopy" text="Copy" />
@@ -38,7 +38,7 @@
                   <KeyCodeCombination alt="ANY" code="E" control="UP" meta="UP" shift="UP" shortcut="UP" />
                </accelerator>
           </Menu>
-          <Menu text="Settings">
+          <Menu text="_Settings">
                <items>
                   <RadioMenuItem fx:id="smallItem" mnemonicParsing="false" onAction="#handleSizeSmall" text="Small" />
                   <RadioMenuItem fx:id="mediumItem" mnemonicParsing="false" onAction="#handleSizeMedium" text="Medium" />

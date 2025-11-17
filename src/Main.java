@@ -30,11 +30,21 @@ public class Main extends Application {
 
     @Override
     public void start(Stage stage) throws IOException {
-        Parent root = FXMLLoader.load(getClass().getResource("MainView.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("MainView.fxml"));
+        Parent root = loader.load();
         
-        
+        MainViewController controller = loader.getController();
+
+        controller.getNewItem().setAccelerator(KeyCombination.keyCombination("Ctrl+N"));
+        controller.getOpenItem().setAccelerator(KeyCombination.keyCombination("Ctrl+O"));
+        controller.getCloseItem().setAccelerator(KeyCombination.keyCombination("Ctrl+W"));
+        controller.getSaveItem().setAccelerator(KeyCombination.keyCombination("Ctrl+S"));
+        controller.getCopyItem().setAccelerator(KeyCombination.keyCombination("Ctrl+C"));
+        controller.getFindItem().setAccelerator(KeyCombination.keyCombination("Ctrl+F"));
+        controller.getReplaceItem().setAccelerator(KeyCombination.keyCombination("Ctrl+R"));
             
         Scene scene = new Scene(root);
+        stage.setTitle("Menu");
         stage.setScene(scene);
         stage.show();
     }
